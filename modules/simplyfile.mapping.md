@@ -20,11 +20,11 @@ rename the **dir** with the result of
 on simplyfile explorer
 
 ## `delete(dir)`
-ask with [vim.ui.select()](https://neovim.io/doc/user/lua.html#vim.ui.select())
+ask with [`vim.ui.select()`](https://neovim.io/doc/user/lua.html#vim.ui.select())
 first if the answer is Yes delete permanently **dir** on simplyfile explorer
 
 ## `search()`
-search for a file/folder on simplyfile explorer
+set current search value on simplyfile explorer with the input
 
 ## `paste(dir)`
 paste the last register on clipboard on simplyfile explorer path
@@ -41,3 +41,37 @@ redraw the file explorer
 
 ## `default`
 default mapping for keymaps config
+
+## `override_state(value)`
+override field on `vim.g.simplyfile_explorer`
+with all fields on **value**
+
+## `get_filter()`
+get current filter function
+
+## `get_sort()`
+get current sort function
+
+## `filter_dirs()`
+filter all file/folder on simplyfile explorer
+
+## `search_dirs()`
+find dir that match with current search value on simplyfile explorer
+
+## `filter(dir)`
+select filter on simplyfile explorer
+
+## `set_filter_to_default(dir)`
+set current filter to default value
+
+## `toggle_reverse_filter(dir)`
+toggle the reversed filter
+
+## `sort(dir)`
+select filter sort on simplyfile explorer
+
+## `set_sort_to_default(dir)`
+set current sort to default value
+
+## `toggle_reverse_sort(dir)`
+toggle the reversed sort

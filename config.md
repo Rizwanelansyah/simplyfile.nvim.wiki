@@ -111,3 +111,77 @@ preview have this fields
         },
     }
     ```
+
+- `clipboard`: clipboard option for file explorer
+    the values is a table that have field
+
+    - `notify`: a boolean value that determine if the simplyfile
+        clipboard must notify or not
+
+    example:
+    ```lua
+    require("simplyfile").setup {
+        clipboard = {
+            notify = true,
+        }
+    }
+    ```
+
+- `filters`: a table that have a field as the 
+    filtername and the value is the function
+    that receive one `SimplyFile.Directory`
+    and return boolean that determine if the
+    file/directory must be show or not on
+    file explorer
+
+    example:
+    ```lua
+    require("simplyfile").setup {
+        filters = {
+            folder = function(dir)
+                return dir.is_folder
+            end,
+        },
+    }
+    ```
+
+- `default_filter`: a function that used for default filter
+    on file explorer open
+
+    example:
+    ```lua
+    require("simplyfile").setup {
+        default_filter = function(dir)
+            return not vim.endswith(dir.name, ".")
+        end,
+    }
+    ```
+
+- `sorts`: a table that have a field as the 
+    sortname and the value is the function
+    like second parameter on `table.sort()`
+    with two `SimplyFile.Directory` as the
+    parameter
+
+    example:
+    ```lua
+    require("simplyfile").setup {
+        sorts = {
+            name_length = function(a, b)
+                return #a.name < #b.name
+            end,
+        },
+    }
+    ```
+
+- `default_sort`: a function that used for default sort
+    on file explorer open
+
+    example:
+    ```lua
+    require("simplyfile").setup {
+        default_sort = function(a, b)
+            return vim.fn.getfsize(a.name) < vim.fn.getfsize(b.name)
+        end,
+    }
+    ```
