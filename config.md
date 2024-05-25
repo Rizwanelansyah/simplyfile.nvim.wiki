@@ -225,3 +225,53 @@ require("simplyfile").setup {
     },
 }
 ```
+
+the default value:
+![filter component](https://github.com/Rizwanelansyah/simplyfile.nvim/wiki/img/default_upbar_style.png)
+```lua
+local comp = require("simplyfile.components")
+require("simplyfile").setup {
+    up_bar = {
+        events = {
+            User = {
+                pattern = "SimplyFileStateChange"
+            },
+            DirChanged = {
+                pattern = "global"
+            },
+        },
+        callback = function(expl)
+            local left = { { " ", "Normal" } }
+            local del = { " | ", "FloatBorder" }
+            local function insert(text, comps)
+                if not comps then return end
+                for _, c in ipairs(comps) do
+                    table.insert(text, c)
+                end
+            end
+            local filter = comp.filter(expl)
+            insert(left, filter)
+
+            local sort = comp.sort(expl)
+            if filter and sort then
+                insert(left, { del })
+            end
+            insert(left, sort)
+
+            local search = comp.search(expl)
+            if (filter and search) or (sort and search) then
+                insert(left, { del })
+            end
+            insert(left, search)
+
+            local right = {}
+            insert(right, comp.cwd())
+            table.insert(right, { " ", "Normal" })
+
+            return left, right
+        end
+    },
+
+}
+
+```

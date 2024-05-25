@@ -26,6 +26,8 @@ first if the answer is Yes delete permanently **dir** on simplyfile explorer
 ## `search()`
 set current search value on simplyfile explorer with the input
 
+(v0.4): live search
+
 ## `paste(dir)`
 paste the last register on clipboard on simplyfile explorer path
 
@@ -45,6 +47,9 @@ default mapping for keymaps config
 ## `override_state(value)`
 override field on `vim.g.simplyfile_explorer`
 with all fields on **value**
+
+(v0.4): this will trigger `User` event with pattern
+`SimplyFileStateChange`
 
 ## `get_filter()`
 get current filter function
@@ -75,3 +80,12 @@ set current sort to default value
 
 ## `toggle_reverse_sort(dir)`
 toggle the reversed sort
+
+## `go_to_cwd()`
+go to Current Working Directory
+
+## `current_path_as_cwd()`
+set current path as Current Working Directory
+
+## `under_cursor_as_cwd(dir)`
+set **dir** as Current Working Directory

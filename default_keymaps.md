@@ -17,3 +17,14 @@
 `o`                 | select filter from config `sorts` field      |
 `O`                 | set sort to default sort                     |
 `<C-o>`             | toggle reverse sort                          |
+--------------------------------------------------------------------
+
+## New Keymaps On v0.4
+
+  lhs               |  description                                 |
+--------------------|----------------------------------------------|
+`gc`                | go to CWD                                    |
+`<C-]>`             | set dir under cursor as CWD                  |
+`<C-[>`             | set current path as CWD                      |
+`S`                 | clear search                                 |
+--------------------------------------------------------------------
