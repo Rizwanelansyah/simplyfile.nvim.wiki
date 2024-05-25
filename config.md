@@ -190,3 +190,37 @@ require("simplyfile").setup {
     end,
 }
 ```
+
+## (v0.4+) up_bar: `table`
+fields avaible on **up_bar**:
+- `events`: events for trigerring **callback** function
+    the **events** is table with the key is the
+    [neovim events](https://neovim.io/doc/user/autocmd.html#autocmd-events)
+    and the value is the [`nvim_create_augroup()` opts](https://neovim.io/doc/user/api.html#nvim_create_augroup())
+
+- `callback`: function that called when the event is trigerred
+    the function first parameter is
+    [`SimplyFile.ExplState`]()
+    the return is two list that contain a `{ text, hl }`
+
+example:
+```lua
+require("simplyfile").setup {
+    up_bar = {
+        events = {
+            -- user defined event from plugin simplyfile.nvim 
+            User = { pattern = "SimplyFileStateChange"  },
+        },
+        callback = function(expl)
+            return {
+                { expl.path, "Directory" },
+                { " |>",     "FloatBorder" },
+            }, {
+                { "<| ",       "FloatBorder" },
+                { "Search: ",  "@field" },
+                { expl.search, "CursorLine" },
+            }
+        end
+    },
+}
+```
