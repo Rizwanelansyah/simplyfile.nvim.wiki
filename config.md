@@ -204,6 +204,7 @@ fields avaible on **up_bar**:
     the return is two list that contain a `{ text, hl }`
 
 example:
+![example](https://github.com/Rizwanelansyah/simplyfile.nvim/wiki/img/example_upbar.png)
 ```lua
 require("simplyfile").setup {
     up_bar = {
