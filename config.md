@@ -275,3 +275,57 @@ require("simplyfile").setup {
 }
 
 ```
+
+## (v0.5+) win_opt: `table`
+set window option for each window in simplyfile
+explorer
+
+example:
+```lua
+require("simplyfile").setup {
+    win_opt = {
+        up = {
+            winhighlight = "Normal:MyCustomHl",
+            -- this is work too
+            -- winhl = "Normal:MyCustomHl",
+        },
+        right = {
+            wrap = false,
+        },
+        main = {
+            number = true,
+            relativenumber = true,
+        },
+    },
+}
+```
+
+## (v0.6+) gap: `table`
+a table that have `h` key for horizontal gap
+and `v` key for vertical gap that must be an integer
+or a function that return integer
+
+example:
+```lua
+require("simplyfile").setup {
+    gap = {
+        h = 4,
+        v = 1,
+    },
+}
+```
+
+## (v0.6+) margin: `table`
+a table that determine the margin to `up`, `right`, `down` and `left`
+
+example:
+```lua
+require("simplyfile").setup {
+    margin = {
+        up = 1,
+        down = 2,
+        left = 5,
+        right = 5,
+    },
+}
+```
