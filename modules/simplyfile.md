@@ -12,3 +12,10 @@ open file explorer with current buffer name as **path**
 
 ## `close()`
 close file explorer if opened
+
+## (v0.6+) `reconfig(opts)`
+close override config with **opts** and
+and call `reload_ui()`
+
+## (v0,6+) `reload_ui()`
+reload the simplyfile explorer if opened
